@@ -33,6 +33,8 @@ Il règle aussi la page d’accueil, les adresses des pages (par exemple `/a-pro
 
 6. **Vérifier** le site en ouvrant `https://votre-domaine/`.
 
+> **Si les pages autres que l’accueil affichent « Page introuvable »** : il suffit d’ouvrir l’administration WordPress (`/wp-admin`) avec un compte administrateur. Le thème détecte les pages manquantes et les crée automatiquement, avec le menu, sans dupliquer ni écraser les contenus existants. Un message vert le confirme. Cela arrive quand le thème est mis à jour par remplacement ou activé par un outil de l’hébergeur.
+
 Le site WordPress de test créé à l’installation contient une page « Sample Page » ou « Page d’exemple ». Elle peut être supprimée dans **Pages**.
 
 ## 3. Comptes et niveaux d’accès
