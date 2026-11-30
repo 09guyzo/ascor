@@ -30,16 +30,11 @@ Le menu principal reprend les 8 intitulés définitifs fournis par l’ASROC, da
 | Maquette avant développement | **Conforme** | Le site actuel tient lieu de maquette à faire valider par l’ASROC. |
 | Contenus validés par l’ASROC | **À fournir** | Voir la liste « Contenus à fournir » plus bas. |
 
-## 5. Fonctionnalités d’administration — **À décider**
+## 5. Fonctionnalités d’administration — **Ajusté**
 
-Le site est aujourd’hui fait de pages HTML statiques. Une personne non technique ne peut **pas** publier une actualité, ajouter un document, gérer les deux langues ou attribuer des niveaux d’accès sans modifier le code. C’est le principal écart avec le cahier des charges.
+Les contenus se modifient sans connaissance technique dans **Pages CMS** (https://app.pagescms.org) : actualités et communiqués, agenda, publications à télécharger, membres, diaporama et sections de l’accueil, en-têtes des pages, gouvernance, chiffres clés, médiathèque, coordonnées et réseaux sociaux. Chaque texte a sa version anglaise. Les personnes invitées par e-mail se connectent sans compte GitHub ; l’accès se retire en un clic. Chaque modification est historisée dans GitHub et publiée automatiquement par Vercel.
 
-Deux options pour la phase de développement :
-
-1. **CMS « headless » branché sur la maquette actuelle** (par exemple Sanity ou Strapi). Le design et l’hébergement Vercel sont conservés. Les actualités, les documents et les textes FR/EN sont saisis dans une interface d’administration, avec des rôles (administrateur, éditeur). L’effort est moyen.
-2. **Migration vers WordPress**, avec Polylang pour le bilinguisme. C’est une solution très répandue, facile à former, avec des rôles natifs. Il faut reconstruire le thème à partir de la maquette et prévoir un hébergement PHP.
-
-Recommandation : l’option 1. Elle préserve tout le travail réalisé et correspond à l’orientation du cahier, qui demande d’abord un site simple, sécurisé et facile à mettre à jour. Les pages Actualités et Publications sont déjà structurées en listes, ce qui facilite leur branchement sur un CMS.
+Limite actuelle : Pages CMS ne propose pas de rôles différenciés (tous les invités peuvent modifier tous les contenus). Les textes longs des pages À propos, La filière et Actions et plaidoyer restent dans le code. Mode d’emploi : `docs/guide-administration.md`.
 
 ## 5–7. Sécurité, statistiques, livrables
 

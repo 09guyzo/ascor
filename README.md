@@ -1,16 +1,24 @@
 # ASROC — maquette du site
 
-Maquette statique de présentation de l’Association des Raffineurs des Oléagineux du Cameroun.
+Site de l’Association des Raffineurs des Oléagineux du Cameroun.
+
+## Gestion du contenu
+
+Les textes, images, actualités, documents, membres et coordonnées se modifient sans toucher au code, dans **Pages CMS** (https://app.pagescms.org). Voir `docs/guide-administration.md`.
 
 ## Déploiement Vercel
 
-Le site est servi depuis `index.html` à la racine. Il s’agit d’une page autonome : les photos et le logo affichés sont intégrés directement dans le HTML. Aucun framework, commande de build ou variable d’environnement n’est nécessaire.
+Le site est construit avec Eleventy à partir des gabarits HTML de la racine et des contenus de `content/`. `vercel.json` indique à Vercel la commande (`npm run build`) et le dossier publié (`_site`) : aucun réglage n’est nécessaire dans le tableau de bord. Chaque modification enregistrée dans Pages CMS déclenche un nouveau déploiement.
 
-Pour déployer : importer le dépôt GitHub `09guyzo/ascor` dans Vercel, garder le répertoire racine du projet, puis lancer le déploiement. Le preset peut rester sur `Other` et les champs Build Command et Output Directory vides.
+Aperçu local : `npm install`, puis `npm start`.
 
 ## Fichiers
 
-- `index.html` : page d’accueil prête à déployer.
+- `index.html` : page d’accueil.
+- `content/` : contenus modifiables (gérés avec Pages CMS, configuration dans `.pages.yml`).
+- `_data/cms.js`, `_includes/`, `eleventy.config.js` : construction du site à partir des contenus.
+- `actualite.html` : gabarit des pages d’actualités publiées sans lien externe.
+- `docs/guide-administration.md` : guide d’utilisation de l’interface d’administration.
 - `association.html` : présentation de l’association, de ses objectifs, de son histoire et de son rôle dans la filière.
 - `contact.html` : page contact et formulaire avec champ entreprise conditionnel.
 - `adherer.html` : formulaire de demande d’adhésion avec pièces jointes.

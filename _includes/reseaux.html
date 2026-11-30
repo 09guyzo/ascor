@@ -1,0 +1,2 @@
+{%- assign has = false -%}{%- for r in reseaux -%}{%- if r[1] != blank -%}{%- assign has = true -%}{%- endif -%}{%- endfor -%}
+{%- if has -%}<p class="asroc-social" aria-label="Réseaux sociaux">{%- for r in reseaux -%}{%- if r[1] != blank -%}<a href="{{ r[1] }}" target="_blank" rel="noopener">{{ r[0] | rs_label }}</a>{%- endif -%}{%- endfor -%}</p>{%- endif -%}

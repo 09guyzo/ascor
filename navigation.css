@@ -72,3 +72,5 @@
  #asroc-template-refined .ar-header{width:min(1480px,calc(100% - 28px))!important;padding-left:24px!important;padding-right:24px!important}
  #asroc-template-refined .ar-brand{width:auto!important;min-width:0!important;max-width:170px!important;flex:0 0 auto!important}
 }
+/* Liens vers les réseaux sociaux (renseignés dans Pages CMS > Paramètres du site). */
+.asroc-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.asroc-social a{padding:6px 11px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none!important;opacity:.9}.asroc-social a:hover{opacity:1}
