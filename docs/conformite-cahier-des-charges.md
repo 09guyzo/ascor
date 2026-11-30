@@ -18,7 +18,7 @@ Légende : **Conforme** · **Ajusté** (modifié pour être conforme) · **À fo
 | 8 | Contact : coordonnées, formulaire, réseaux sociaux | **Conforme** pour le formulaire et l’e-mail. **À fournir** pour les réseaux sociaux | `contact.html` |
 | 9 | Espace membres (optionnel) | **Phase 2** | Le cahier recommande de commencer par un site institutionnel simple. Aucun espace membres n’est publié pour l’instant. |
 
-Le menu principal donne maintenant accès aux 8 rubriques, plus le bouton Adhésion. Il se replie en menu hamburger sur tablette et sur mobile (jusqu’à 1100 px de large).
+Le menu principal reprend les 8 intitulés définitifs fournis par l’ASROC, dans cet ordre : Accueil, À propos de l’ASROC, Nos membres, La filière, Actualités et communiqués, Publications et documents, Actions et plaidoyer, Contact. Le bouton Adhésion est conservé à côté. Le menu se replie en menu hamburger en dessous de 1360 px de large.
 
 ## 4. Langues et présentation
 
