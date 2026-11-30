@@ -11,3 +11,4 @@ wordpress/asroc/inc/seed.json
 wordpress/asroc/inc/elementor/sections/
 wordpress/asroc/inc/elementor/sections.json
 wordpress/asroc/inc/elementor/widgets.php
+__pycache__/
