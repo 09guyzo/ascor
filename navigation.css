@@ -38,9 +38,9 @@
 .hero-image{opacity:.18}
 .ar-slide-bg[data-slide="2"] img{filter:brightness(1.38)}
 @media(max-width:720px){.hero,.contact-hero{background-position:center!important}.hero-image{opacity:.12}}
-/* Menu repliable aussi sur tablette (721–1359 px) : les intitulés définitifs du menu sont trop longs pour tenir sur une ligne en dessous. */
+/* Menu repliable aussi sur tablette (721–1179 px) : les intitulés définitifs du menu sont trop longs pour tenir sur une ligne en dessous. */
 .mobile-menu-toggle{display:none}
-@media(min-width:721px) and (max-width:1359px){
+@media(min-width:721px) and (max-width:1179px){
  .site-header{position:sticky!important}
  .site-header .mobile-menu-toggle{display:flex!important;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:1px solid #8e6c08;border-radius:10px;background:#f5e7b8;color:#493600;cursor:pointer;z-index:12}
  .site-header .mobile-menu-toggle span{display:block;width:22px;height:2px;border-radius:2px;background:#493600;transition:transform .2s,opacity .2s}
@@ -64,7 +64,7 @@
  #asroc-template-refined .ar-nav .ar-nav-cta{display:block;text-align:center;margin-top:4px;padding:12px!important}
 }
 /* Menu complet sur grand écran : intitulés sur une seule ligne. */
-@media(min-width:1360px){
+@media(min-width:1180px){
  .site-header{padding:0 clamp(18px,3vw,48px)!important}
  .site-header .main-nav,.site-header .nav{gap:clamp(12px,1.25vw,22px)!important;font-size:13px!important}
  .site-header .main-nav a,.site-header .nav a,#asroc-template-refined .ar-nav a{white-space:nowrap}
