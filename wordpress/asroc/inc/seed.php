@@ -172,3 +172,39 @@ function asroc_seed() {
     flush_rewrite_rules();
     update_option('asroc_seeded', ASROC_VERSION);
 }
+
+/** Vide les caches de page courants (hébergeurs et extensions), pour ne pas resservir d’anciennes pages « introuvables ». */
+function asroc_purge_caches() {
+    if (function_exists('wp_cache_flush')) wp_cache_flush();
+    do_action('litespeed_purge_all');                       // LiteSpeed Cache (o2switch, Hostinger…)
+    if (function_exists('rocket_clean_domain')) rocket_clean_domain();      // WP Rocket
+    if (function_exists('w3tc_flush_all')) w3tc_flush_all();                // W3 Total Cache
+    if (function_exists('wp_cache_clear_cache')) wp_cache_clear_cache();    // WP Super Cache
+    do_action('sg_cachepress_purge_cache');                 // SiteGround
+    if (class_exists('autoptimizeCache')) autoptimizeCache::clearall();
+    do_action('breeze_clear_all_cache');                    // Cloudways
+}
+
+/** Réparation complète : pages, menu, contenus manquants, règles d’adresses et caches. */
+function asroc_repair() {
+    delete_transient('asroc_pages_ok');
+    asroc_seed();
+    flush_rewrite_rules(true);
+    asroc_purge_caches();
+}
+
+/**
+ * Réparation côté site : si un visiteur ouvre l’adresse d’une page du site qui n’existe pas encore
+ * (ex. /a-propos/), les pages manquantes sont créées puis la page est rechargée.
+ */
+add_action('template_redirect', function () {
+    if (!is_404() || get_transient('asroc_front_repair')) return;
+    $path = trim((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '', PHP_URL_PATH), '/'); // phpcs:ignore
+    $slugs = array_map(function ($d) { return $d[1]; }, asroc_page_map());
+    if (!in_array($path, $slugs, true) || !asroc_missing_pages()) return;
+    set_transient('asroc_front_repair', 1, 5 * MINUTE_IN_SECONDS); // une seule tentative toutes les 5 minutes
+    asroc_repair();
+    nocache_headers();
+    wp_safe_redirect(home_url('/' . $path . '/'), 302);
+    exit;
+});

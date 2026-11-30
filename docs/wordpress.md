@@ -33,7 +33,7 @@ Il règle aussi la page d’accueil, les adresses des pages (par exemple `/a-pro
 
 6. **Vérifier** le site en ouvrant `https://votre-domaine/`.
 
-> **Si les pages autres que l’accueil affichent « Page introuvable »** : il suffit d’ouvrir l’administration WordPress (`/wp-admin`) avec un compte administrateur. Le thème détecte les pages manquantes et les crée automatiquement, avec le menu, sans dupliquer ni écraser les contenus existants. Un message vert le confirme. Cela arrive quand le thème est mis à jour par remplacement ou activé par un outil de l’hébergeur.
+> **Si les pages autres que l’accueil affichent « Page introuvable »** : il suffit d’ouvrir l’administration WordPress (`/wp-admin`) avec un compte administrateur. Le thème détecte les pages manquantes et les crée automatiquement, avec le menu, sans dupliquer ni écraser les contenus existants. Un message vert le confirme. Cela arrive quand le thème est mis à jour par remplacement ou activé par un outil de l’hébergeur. Depuis la version 1.1.0, la simple visite d’une page manquante déclenche aussi la réparation, et l’onglet **Contenus ASROC → Diagnostic** affiche l’état de chaque page avec un bouton **Réparer maintenant**. Si une extension de cache est installée (LiteSpeed Cache, WP Rocket…), la réparation vide aussi son cache.
 
 Le site WordPress de test créé à l’installation contient une page « Sample Page » ou « Page d’exemple ». Elle peut être supprimée dans **Pages**.
 
