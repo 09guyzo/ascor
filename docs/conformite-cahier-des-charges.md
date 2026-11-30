@@ -34,7 +34,9 @@ Le menu principal reprend les 8 intitulés définitifs fournis par l’ASROC, da
 
 Les contenus se modifient sans connaissance technique dans **Pages CMS** (https://app.pagescms.org) : actualités et communiqués, agenda, publications à télécharger, membres, diaporama et sections de l’accueil, en-têtes des pages, gouvernance, chiffres clés, médiathèque, coordonnées et réseaux sociaux. Chaque texte a sa version anglaise. Les personnes invitées par e-mail se connectent sans compte GitHub ; l’accès se retire en un clic. Chaque modification est historisée dans GitHub et publiée automatiquement par Vercel.
 
-Limite actuelle : Pages CMS ne propose pas de rôles différenciés (tous les invités peuvent modifier tous les contenus). Les textes longs des pages À propos, La filière et Actions et plaidoyer restent dans le code. Mode d’emploi : `docs/guide-administration.md`.
+**Version WordPress** (`wordpress/dist/asroc.zip`, voir `docs/wordpress.md`) : mêmes contenus modifiables dans l’administration WordPress, avec des niveaux d’accès (Administrateur, Éditeur, Auteur, Contributeur), ce qui couvre l’exigence d’« attribuer différents niveaux d’accès aux administrateurs ».
+
+Limite de la version Vercel : Pages CMS ne propose pas de rôles différenciés (tous les invités peuvent modifier tous les contenus). Les textes longs des pages À propos, La filière et Actions et plaidoyer restent dans le code. Mode d’emploi : `docs/guide-administration.md`.
 
 ## 5–7. Sécurité, statistiques, livrables
 
