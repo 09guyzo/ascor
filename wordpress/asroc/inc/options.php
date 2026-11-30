@@ -50,7 +50,11 @@ function asroc_options_page() {
     $values = get_option($option, array());
     echo '<div class="wrap"><h1>Contenus ASROC</h1><p>Les champs « (anglais) » alimentent la version anglaise du site. Les emplacements laissés vides ne sont pas affichés.</p><nav class="nav-tab-wrapper">';
     foreach ($tabs as $k => $t) echo '<a class="nav-tab' . ($k === $current ? ' nav-tab-active' : '') . '" href="' . esc_url(admin_url('admin.php?page=asroc-contenus&tab=' . $k)) . '">' . esc_html($t['label']) . '</a>';
-    echo '</nav><form method="post" action="options.php">';
+    echo '</nav>';
+    if ($current === 'accueil' && get_post_meta((int) get_option('page_on_front'), '_elementor_edit_mode', true) === 'builder') {
+        echo '<div class="notice notice-warning inline"><p><strong>La page d’accueil est construite avec Elementor.</strong> Ses textes (sections « À propos » et « S’impliquer ») se modifient dans Elementor. Le diaporama et les photos « À propos » restent gérés ici.</p></div>';
+    }
+    echo '<form method="post" action="options.php">';
     settings_fields($option);
     foreach ($tabs[$current]['groups'] as $group) {
         list($key, $label, $count, $fields) = $group;

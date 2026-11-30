@@ -3,7 +3,8 @@
 Usage : python3 wordpress/tools/liquid2php.py   (depuis la racine du dépôt)
 Ne gère que le sous-ensemble de Liquid utilisé par ces gabarits.
 """
-import os, re, sys
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 THEME = os.path.join(ROOT, "wordpress", "asroc")
@@ -138,9 +139,29 @@ def rewrite_links(html):
     html = html.replace("'/communication.html#actualites'", "asroc_link('communication').'#actualites'")
     return html
 
+def finalize(php, dest):
+    php = php.replace("/communication.html#actualites", "<?php echo esc_url(asroc_link('communication')); ?>#actualites")
+    php = re.sub(r"/actualites/<\?php echo esc_url\(asroc_url\(\(\$(\w+)\['slug'\] \?\? ''\)\)\); \?>\.html", r"<?php echo esc_url($\1['url'] ?? ''); ?>", php)
+    assert ".html" not in re.sub(r'https?://[^"]+', "", php), dest
+    assert "{{" not in php and "{%" not in php, dest
+    return re.sub(r"\n{3,}", "\n\n", php)
+
+
+def to_php(src, dest):
+    return finalize(convert(rewrite_links(src)), dest)
+
+
 def main():
+    import elementor_gen as eg
     os.makedirs(os.path.join(THEME, "templates"), exist_ok=True)
     os.makedirs(os.path.join(THEME, "css"), exist_ok=True)
+    sections_dir = os.path.join(THEME, "inc", "elementor", "sections")
+    os.makedirs(sections_dir, exist_ok=True)
+    for f in os.listdir(sections_dir):
+        os.remove(os.path.join(sections_dir, f))
+    en_dict, seed = eg.en_dictionary(), {"pages": eg.load_yaml("pages.yml"), "accueil": eg.load_yaml("accueil.yml")}
+    extractor = eg.Extractor(en_dict)
+    registry = {"pages": {}, "widgets": []}
     for src, (dest, key, tpl_name) in PAGES.items():
         s = open(os.path.join(ROOT, src), encoding="utf-8").read()
         head = s[:s.index("<body")]
@@ -150,21 +171,39 @@ def main():
         uses_pages_css = "/pages.css" in head
         body = s[s.index(">", s.index("<body")) + 1:]
         body = body[:body.rindex('<script src="/navigation.js"')]
-        # en-tête : menu principal géré par WordPress
         body = re.sub(r'(<nav[^>]*aria-label="Navigation principale">)(.*?)(</nav>)',
                       lambda m: m.group(1) + "<?php asroc_nav_links('" + re.search(r'class="([\w-]+)" href="/adherer.html"', m.group(2)).group(1) + "'); ?>" + m.group(3), body, count=1, flags=re.S)
-        body = rewrite_links(body)
-        php = convert(body)
-        php = php.replace("/communication.html#actualites", "<?php echo esc_url(asroc_link('communication')); ?>#actualites")
-        php = re.sub(r"/actualites/<\?php echo esc_url\(asroc_url\(\(\$(\w+)\['slug'\] \?\? ''\)\)\); \?>\.html", r"<?php echo esc_url($\1['url'] ?? ''); ?>", php)
-        assert ".html" not in re.sub(r'https?://[^"]+', "", php), dest
-        php = re.sub(r"\n{3,}", "\n\n", php)
+        # Version d’origine
+        designed = to_php(body, dest)
+        # Version Elementor : en-tête + contenu Elementor + pied de page
+        prefix, sections, suffix, main_attrs = eg.split_page(body)
+        wrap_open = f"<main{main_attrs}>" if main_attrs or "<main>" in body else '<div class="asroc-elementor-content">'
+        wrap_close = "</main>" if wrap_open.startswith("<main") else "</div>"
+        elementor = to_php(prefix, dest) + wrap_open + "<?php asroc_elementor_content(); ?>" + wrap_close + to_php(suffix, dest)
+        names = []
+        for n, sec in enumerate(sections, 1):
+            lit = eg.literalize(sec, key, seed)
+            replaced, fields = extractor.run(lit)
+            if "w.hero_image" in lit:
+                fields.insert(0, {"key": "hero_image", "type": "media", "label": "Image de fond (vide = image par défaut du site)", "default": ""})
+            php = finalize(convert(rewrite_links(replaced)), f"{key}-{n}")
+            name = f"asroc-{key}-{n}"
+            open(os.path.join(sections_dir, f"{key}-{n}.php"), "w", encoding="utf-8").write("<?php defined('ABSPATH') || exit; ?>" + php)
+            notes = [note for marker, note in eg.DYNAMIC_NOTES if marker in lit]
+            registry["widgets"].append({"name": name, "page": key, "title": f"{eg.PAGE_LABELS[key]} · {eg.section_title(key, lit)}", "file": f"{key}-{n}.php", "fields": fields, "notes": notes})
+            names.append(name)
+        registry["pages"][key] = names
         header = "<?php\n"
         if tpl_name: header += f"/**\n * Template Name: {tpl_name}\n */\n"
-        header += f"$cms = asroc_cms('{key}');\nasroc_page_start('{key}', {'true' if uses_pages_css else 'false'});\n?>"
-        open(os.path.join(THEME, dest), "w", encoding="utf-8").write(header + php + "<?php asroc_page_end(); ?>\n")
-        assert "{{" not in php and "{%" not in php, dest
-        print("écrit", dest)
+        header += f"$cms = asroc_cms('{key}');\nasroc_page_start('{key}', {'true' if uses_pages_css else 'false'});\n"
+        header += "if (asroc_is_elementor_page()) :\n?>"
+        php = header + elementor + "<?php else : ?>" + designed + "<?php endif;\nasroc_page_end();\n"
+        open(os.path.join(THEME, dest), "w", encoding="utf-8").write(php)
+        print("écrit", dest, "-", len(sections), "sections Elementor")
+    open(os.path.join(THEME, "inc", "elementor", "sections.json"), "w", encoding="utf-8").write(json.dumps(registry, ensure_ascii=False, indent=1))
+    classes = "".join(f"class Asroc_W_{w['name'][6:].replace('-', '_')} extends Asroc_Section_Widget {{ protected static $asroc_name = '{w['name']}'; }}\n" for w in registry["widgets"])
+    open(os.path.join(THEME, "inc", "elementor", "widgets.php"), "w", encoding="utf-8").write("<?php\n/** Widgets générés par wordpress/tools/liquid2php.py — ne pas modifier à la main. */\ndefined('ABSPATH') || exit;\n" + classes)
+
 
 if __name__ == "__main__":
     main()

@@ -6,7 +6,7 @@ Site de l’Association des Raffineurs des Oléagineux du Cameroun.
 
 Le site existe aussi sous forme de thème WordPress, identique au site actuel, avec tous les contenus modifiables dans l’administration WordPress et les rôles d’utilisateurs standard (Administrateur, Éditeur, Auteur…).
 
-Fichier à installer : `wordpress/dist/asroc.zip`. Mode d’emploi complet : `docs/wordpress.md`.
+Fichier à installer : `wordpress/dist/asroc.zip`. Le thème est compatible avec Elementor : chaque section du site y devient un bloc modifiable. Mode d’emploi complet : `docs/wordpress.md`.
 
 Les deux versions sont des alternatives : une fois le site passé sous WordPress, c’est l’administration WordPress qui fait foi pour les contenus.
 

@@ -50,6 +50,9 @@ add_action('add_meta_boxes', function () {
 
 function asroc_meta_box($post) {
     wp_nonce_field('asroc_save_fields', 'asroc_fields_nonce');
+    if ($post->post_type === 'page' && get_post_meta($post->ID, '_elementor_edit_mode', true) === 'builder') {
+        echo '<div class="notice notice-warning inline"><p><strong>Cette page est construite avec Elementor.</strong> Son en-tête et ses textes se modifient dans Elementor (bouton « Modifier avec Elementor ») ; les champs ci-dessous ne sont plus utilisés.</p></div>';
+    }
     if ($post->post_type === 'page') {
         echo '<p class="description">Texte affiché en haut de la page. Les champs « (anglais) » alimentent la version anglaise du site.</p>';
     } elseif ($post->post_type === 'actualite') {

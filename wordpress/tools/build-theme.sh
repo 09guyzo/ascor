@@ -14,6 +14,7 @@ for c in navigation pages; do
   sed "s#url('/assets/#url('../assets/#g; s#url(\"/assets/#url(\"../assets/#g" "$c.css" > "$THEME/css/$c.css"
 done
 cp navigation.js i18n.js "$THEME/js/"
+cp wordpress/elementor.css "$THEME/css/elementor.css"
 
 # Images réellement utilisées par le site
 rm -rf "$THEME/assets" && mkdir -p "$THEME/assets"

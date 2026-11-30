@@ -14,10 +14,13 @@ add_filter('document_title_separator', function () { return '—'; });
 
 function asroc_page_start($key, $uses_pages_css = true) {
     $dir = get_template_directory_uri();
-    if ($uses_pages_css) wp_enqueue_style('asroc-pages', $dir . '/css/pages.css', array(), ASROC_VERSION);
-    $page_css = get_template_directory() . '/css/page-' . $key . '.css';
-    if ($key && file_exists($page_css) && filesize($page_css) > 0) wp_enqueue_style('asroc-page-' . $key, $dir . '/css/page-' . $key . '.css', array(), ASROC_VERSION);
-    wp_enqueue_style('asroc-navigation', $dir . '/css/navigation.css', array(), ASROC_VERSION);
+    // Styles du site chargés après ceux d’Elementor (priorité 20), pour que la mise en page du site reste prioritaire.
+    add_action('wp_enqueue_scripts', function () use ($dir, $key, $uses_pages_css) {
+        if ($uses_pages_css) wp_enqueue_style('asroc-pages', $dir . '/css/pages.css', array(), ASROC_VERSION);
+        $page_css = get_template_directory() . '/css/page-' . $key . '.css';
+        if ($key && file_exists($page_css) && filesize($page_css) > 0) wp_enqueue_style('asroc-page-' . $key, $dir . '/css/page-' . $key . '.css', array(), ASROC_VERSION);
+        wp_enqueue_style('asroc-navigation', $dir . '/css/navigation.css', array(), ASROC_VERSION);
+        }, 20);
     if ($key) {
         // Pages du thème : pas de styles des blocs WordPress (ils modifieraient la mise en page validée).
         add_action('wp_enqueue_scripts', function () {
@@ -43,7 +46,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('asroc-navigation', $dir . '/js/navigation.js', array(), ASROC_VERSION, array('in_footer' => true, 'strategy' => 'defer'));
     wp_enqueue_script('asroc-i18n', $dir . '/js/i18n.js', array(), ASROC_VERSION, array('in_footer' => true, 'strategy' => 'defer'));
     wp_add_inline_style('asroc-navigation', 'html:not([lang^="en"]) .asroc-lang-en,html[lang^="en"] .asroc-lang-fr{display:none}');
-    wp_add_inline_script('asroc-i18n', 'window.ASROC_I18N=' . wp_json_encode(asroc_cms()['i18n']) . ';', 'before');
+    wp_add_inline_script('asroc-i18n', 'window.ASROC_I18N=Object.assign(window.ASROC_I18N||{},' . wp_json_encode(asroc_cms()['i18n']) . ');', 'before');
 });
 
 /** Liens du menu principal (Apparence > Menus), suivis du bouton Adhésion. */

@@ -74,13 +74,44 @@ Quelques règles pratiques :
 - **Images** : le bouton « Choisir un fichier » ouvre la médiathèque WordPress. Utiliser des photos JPEG de moins de 500 Ko.
 - **Nouvelle page libre** : **Pages → Ajouter**, en laissant le modèle « Modèle par défaut ». Elle reprend le design du site. L’ajouter ensuite au menu dans **Apparence → Menus**.
 
-## 5. Formulaires
+## 5. Modifier les pages avec Elementor (facultatif)
+
+Le thème est compatible avec **Elementor** (version gratuite suffisante, Elementor 3.16 ou plus récent, avec les « conteneurs » activés, ce qui est le cas par défaut).
+
+### Mise en place
+
+1. Installer Elementor : **Extensions → Ajouter**, rechercher « Elementor », **Installer**, puis **Activer**.
+2. Ouvrir une page dans **Pages**, puis cliquer sur **Modifier avec Elementor**.
+
+La page s’ouvre avec toutes ses sections actuelles, rien ne disparaît. Chaque section est un bloc ASROC (par exemple « La filière · Les enjeux »).
+
+### Ce que l’on peut faire
+
+- **Cliquer sur une section** pour modifier ses textes, ses liens et ses images dans le panneau de gauche. Chaque champ indique le texte qu’il contient. Les traductions anglaises sont dans l’encadré **Version anglaise**.
+- **Déplacer, dupliquer ou supprimer** une section par glisser-déposer.
+- **Ajouter des éléments Elementor** (titre, texte, image, vidéo, bouton, colonnes…) entre les sections.
+- **Réinsérer une section supprimée** depuis le panneau d’Elementor : catégories « ASROC · nom de la page ».
+- **Revenir à la mise en page d’origine** : dans Elementor, menu ☰ → **Quitter vers l’éditeur WordPress**, puis bouton **Revenir à l’éditeur WordPress**.
+
+### Ce qui reste géré dans l’administration
+
+Les actualités, l’agenda, les publications, les membres, la gouvernance, les chiffres clés, la médiathèque, les coordonnées et le diaporama de l’accueil se modifient toujours dans leurs menus habituels.
+
+Les sections correspondantes dans Elementor l’indiquent par un message. Elles affichent automatiquement les contenus à jour.
+
+### À savoir
+
+- Une fois une page construite avec Elementor, son en-tête se modifie dans Elementor. L’encadré « En-tête de la page » de WordPress n’est plus utilisé, et un message le signale.
+- Les sections ASROC sont conçues pour leur page d’origine. Placée sur une autre page, une section peut perdre une partie de sa mise en forme.
+- Les blocs Elementor ajoutés par l’équipe (titre, texte…) n’ont qu’une seule langue. Pour un contenu bilingue, utiliser de préférence les sections ASROC.
+
+## 6. Formulaires
 
 Les formulaires de contact et d’adhésion envoient les messages à `support@asroc-cm.org` via le service FormSubmit, comme sur le site actuel.
 
 À la première utilisation depuis le nouveau domaine, FormSubmit envoie un e-mail de confirmation à cette adresse : il faut cliquer sur le lien d’activation.
 
-## 6. Sécurité et sauvegardes (recommandé)
+## 7. Sécurité et sauvegardes (recommandé)
 
 À installer dans **Extensions → Ajouter** :
 
@@ -94,7 +125,7 @@ Pensez aussi à :
 
 Ces mesures répondent aux exigences du cahier des charges sur la sécurité, les sauvegardes et la restauration.
 
-## 7. Statistiques de fréquentation
+## 8. Statistiques de fréquentation
 
 Pour respecter les règles sans bandeau de cookies, utiliser une extension sans cookie, par exemple **Independent Analytics** ou **Koko Analytics**.
 
@@ -106,6 +137,7 @@ Pour respecter les règles sans bandeau de cookies, utiliser une extension sans 
   1. modifier ces pages ;
   2. lancer `npm install` puis `bash wordpress/tools/build-theme.sh`.
   La commande régénère `wordpress/asroc` et l’archive `wordpress/dist/asroc.zip`.
-- Fichiers écrits à la main : `wordpress/asroc/style.css`, `functions.php`, `page.php`, `single-actualite.php`, `index.php`, `404.php`, `inc/*.php` (hors `seed.json`) et `js/admin.js`. Le reste est généré.
+- Fichiers écrits à la main : `wordpress/asroc/style.css`, `functions.php`, `page.php`, `single-actualite.php`, `index.php`, `404.php`, `inc/*.php` (hors `seed.json`), `inc/elementor/loader.php`, `inc/elementor/class-section-widget.php`, `js/admin.js` et `wordpress/elementor.css`. Le reste est généré.
+- Widgets Elementor : `wordpress/tools/elementor_gen.py` découpe chaque page en sections et transforme chaque texte, lien et image en champ. Le résultat est écrit dans `inc/elementor/sections/` et `sections.json`, et les classes dans `widgets.php`. Les identifiants des champs (`t1`, `l1`, `i1`…) dépendent de l’ordre des textes dans la section. Après une modification de la structure d’une page, les réglages déjà enregistrés dans Elementor pour cette section peuvent ne plus correspondre.
 - L’import initial (`inc/seed.php`) ne s’exécute qu’une fois. Pour le relancer, supprimer l’option `asroc_seeded`. Les éléments déjà présents ne sont jamais dupliqués.
 - Mettre à jour le thème sur un site en production ne modifie pas les contenus. Il suffit de téléverser le nouveau zip et de choisir « Remplacer la version installée ».

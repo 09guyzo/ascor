@@ -13,3 +13,4 @@ require_once __DIR__ . '/inc/options.php';
 require_once __DIR__ . '/inc/data.php';
 require_once __DIR__ . '/inc/layout.php';
 require_once __DIR__ . '/inc/seed.php';
+require_once __DIR__ . '/inc/elementor/loader.php';

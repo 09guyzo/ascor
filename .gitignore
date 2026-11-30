@@ -8,3 +8,6 @@ wordpress/asroc/front-page.php
 wordpress/asroc/js/navigation.js
 wordpress/asroc/js/i18n.js
 wordpress/asroc/inc/seed.json
+wordpress/asroc/inc/elementor/sections/
+wordpress/asroc/inc/elementor/sections.json
+wordpress/asroc/inc/elementor/widgets.php
