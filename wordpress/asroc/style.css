@@ -1,0 +1,10 @@
+/*
+Theme Name: ASROC
+Theme URI: https://asroc-cm.org
+Description: Thème du site de l’Association des raffineurs des oléagineux du Cameroun (ASROC). Contenus bilingues (français / anglais) modifiables dans l’administration : actualités, agenda, publications, membres, accueil, en-têtes, gouvernance, chiffres clés, médiathèque, coordonnées.
+Version: 1.2.0
+Requires at least: 6.3
+Requires PHP: 7.4
+Text Domain: asroc
+*/
+/* Les styles du site sont dans css/ (navigation.css, pages.css et un fichier par page). */

@@ -1,0 +1,391 @@
+# Configuration de l’interface d’administration Pages CMS (https://app.pagescms.org).
+# Chaque champ « … (anglais) » alimente la version anglaise du site.
+media:
+  input: assets
+  output: /assets
+
+content:
+  # ---------------- Actualités ----------------
+  - name: actualites
+    label: Actualités et communiqués
+    type: collection
+    path: content/actualites
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [titre, date, categorie, source]
+      primary: titre
+      sort: [date, titre]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: titre_en, label: Titre (anglais), type: string }
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: categorie
+        label: Catégorie
+        type: select
+        required: true
+        default: presse
+        options:
+          values:
+            - { value: presse, label: L’ASROC dans la presse }
+            - { value: institution, label: Institutions }
+            - { value: communique, label: Communiqué officiel de l’ASROC }
+      - { name: source, label: "Source (ex. : Ecofinances, ASROC)", type: string }
+      - { name: resume, label: Résumé (2 lignes), type: text, required: true }
+      - { name: resume_en, label: Résumé (anglais), type: text }
+      - name: lien
+        label: Lien vers l’article externe
+        description: Laisser vide pour publier l’article complet sur le site (texte ci-dessous).
+        type: string
+      - { name: image, label: Image (facultatif), type: image }
+      - { name: image_alt, label: Description de l’image, type: string }
+      - { name: image_alt_en, label: Description de l’image (anglais), type: string }
+      - name: date_affichee
+        label: Date affichée (facultatif)
+        description: "Remplace la date affichée, ex. : « Fév. 2024 » ou « 2023 »."
+        type: string
+      - { name: date_affichee_en, label: Date affichée (anglais), type: string }
+      - { name: publie, label: Publié, type: boolean, default: true }
+      - { name: body, label: Texte complet (si pas de lien externe), type: rich-text }
+
+  # ---------------- Agenda ----------------
+  - name: agenda
+    label: Agenda
+    type: collection
+    path: content/agenda
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [titre, date, lieu]
+      primary: titre
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: titre, label: Titre de l’événement, type: string, required: true }
+      - { name: titre_en, label: Titre (anglais), type: string }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: lieu, label: Lieu, type: string }
+      - { name: description, label: Description, type: text }
+      - { name: description_en, label: Description (anglais), type: text }
+      - { name: lien, label: Lien (facultatif), type: string }
+      - { name: publie, label: Publié, type: boolean, default: true }
+
+  # ---------------- Publications ----------------
+  - name: publications
+    label: Publications et documents
+    type: collection
+    path: content/publications
+    filename: "{primary}.md"
+    view:
+      fields: [titre, categorie, ordre]
+      primary: titre
+      default:
+        sort: ordre
+        order: asc
+    fields:
+      - { name: titre, label: Titre du document, type: string, required: true }
+      - { name: titre_en, label: Titre (anglais), type: string }
+      - name: categorie
+        label: Catégorie
+        type: select
+        required: true
+        default: asroc
+        options:
+          values:
+            - { value: asroc, label: Document de l’ASROC }
+            - { value: officiel, label: Document officiel }
+            - { value: rapport, label: Rapport ou étude }
+      - { name: source, label: "Source (ex. : ASROC · 2025)", type: string }
+      - { name: source_en, label: Source (anglais), type: string }
+      - { name: description, label: Description, type: text }
+      - { name: description_en, label: Description (anglais), type: text }
+      - name: fichier
+        label: Fichier à télécharger (PDF…)
+        type: file
+      - name: lien
+        label: Ou lien vers un document en ligne
+        description: Utilisé seulement si aucun fichier n’est déposé.
+        type: string
+      - { name: format, label: "Format affiché (ex. : PDF)", type: string, default: PDF }
+      - { name: ordre, label: Ordre d’affichage, type: number, default: 10 }
+      - { name: publie, label: Publié, type: boolean, default: true }
+
+  # ---------------- Membres ----------------
+  - name: membres
+    label: Nos membres
+    type: collection
+    path: content/membres
+    filename: "{primary}.md"
+    view:
+      fields: [nom, activite, ordre]
+      primary: nom
+      default:
+        sort: ordre
+        order: asc
+    fields:
+      - { name: nom, label: Nom de l’entreprise, type: string, required: true }
+      - { name: nom_court, label: Nom court (carrousel de l’accueil), type: string }
+      - { name: logo, label: Logo, type: image, required: true }
+      - { name: activite, label: Activité, type: string }
+      - { name: activite_en, label: Activité (anglais), type: string }
+      - { name: description, label: Présentation, type: text }
+      - { name: description_en, label: Présentation (anglais), type: text }
+      - { name: site, label: Site internet, type: string }
+      - { name: ordre, label: Ordre d’affichage, type: number, default: 10 }
+      - { name: publie, label: Publié, type: boolean, default: true }
+
+  # ---------------- Accueil ----------------
+  - name: accueil
+    label: Page d’accueil
+    type: file
+    path: content/accueil.yml
+    fields:
+      - name: slides
+        label: Diaporama (3 diapositives)
+        type: object
+        list: { min: 1, max: 3 }
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: bouton, label: Texte du bouton, type: string }
+          - { name: bouton_en, label: Texte du bouton (anglais), type: string }
+          - { name: lien, label: "Lien du bouton (ex. : /contact.html)", type: string }
+          - { name: image, label: Image de fond, type: image }
+          - { name: image_alt, label: Description de l’image, type: string }
+          - { name: image_alt_en, label: Description de l’image (anglais), type: string }
+          - { name: carte_titre, label: Carte – titre, type: string }
+          - { name: carte_titre_en, label: Carte – titre (anglais), type: string }
+          - { name: carte_texte, label: Carte – texte, type: string }
+          - { name: carte_texte_en, label: Carte – texte (anglais), type: string }
+          - { name: carte_lien, label: Carte – texte du lien, type: string }
+          - { name: carte_lien_en, label: Carte – texte du lien (anglais), type: string }
+      - name: apropos
+        label: Section « À propos »
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: paragraphe_1, label: Paragraphe 1, type: text }
+          - { name: paragraphe_1_en, label: Paragraphe 1 (anglais), type: text }
+          - { name: paragraphe_2, label: Paragraphe 2, type: text }
+          - { name: paragraphe_2_en, label: Paragraphe 2 (anglais), type: text }
+          - { name: citation, label: Citation, type: string }
+          - { name: citation_en, label: Citation (anglais), type: string }
+      - name: apropos_images
+        label: Section « À propos » – 3 photos
+        type: object
+        list: { min: 3, max: 3 }
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description, type: string }
+          - { name: alt_en, label: Description (anglais), type: string }
+      - name: engager
+        label: Section « S’impliquer »
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Photo, type: image }
+          - { name: image_alt, label: Description de la photo, type: string }
+          - { name: image_alt_en, label: Description de la photo (anglais), type: string }
+
+  # ---------------- En-têtes des pages ----------------
+  - name: pages
+    label: En-têtes des pages
+    type: file
+    path: content/pages.yml
+    fields:
+      - name: association
+        label: À propos de l’ASROC
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Image de fond (facultatif), type: image }
+      - name: membres
+        label: Nos membres
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Image de fond (facultatif), type: image }
+      - name: filiere
+        label: La filière
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Image de fond (facultatif), type: image }
+      - name: communication
+        label: Actualités
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Image de fond (facultatif), type: image }
+      - name: publications
+        label: Publications
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Image de fond (facultatif), type: image }
+      - name: actions
+        label: Actions et plaidoyer
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Image de fond (facultatif), type: image }
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Image de fond (facultatif), type: image }
+      - name: adherer
+        label: Adhésion
+        type: object
+        fields:
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: surtitre_en, label: Surtitre (anglais), type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: Titre (anglais), type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: texte_en, label: Texte (anglais), type: text }
+          - { name: image, label: Image de fond (facultatif), type: image }
+
+  # ---------------- Gouvernance ----------------
+  - name: gouvernance
+    label: Gouvernance
+    type: file
+    path: content/gouvernance.yml
+    fields:
+      - name: instances
+        label: Instances
+        type: object
+        list: true
+        fields:
+          - name: niveau
+            label: Position dans l’organigramme
+            type: select
+            options:
+              values:
+                - { value: haut, label: En haut }
+                - { value: milieu, label: Au milieu }
+                - { value: bas, label: En bas }
+          - { name: type, label: "Type (ex. : Organe de direction)", type: string }
+          - { name: type_en, label: Type (anglais), type: string }
+          - { name: nom, label: Nom de l’instance, type: string }
+          - { name: nom_en, label: Nom (anglais), type: string }
+          - { name: description, label: Rôle, type: text }
+          - { name: description_en, label: Rôle (anglais), type: text }
+      - name: responsables
+        label: Responsables
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Nom, type: string }
+          - { name: fonction, label: Fonction, type: string }
+          - { name: fonction_en, label: Fonction (anglais), type: string }
+          - { name: photo, label: Photo (facultatif), type: image }
+
+  # ---------------- Filière ----------------
+  - name: filiere
+    label: Chiffres clés de la filière
+    type: file
+    path: content/filiere.yml
+    fields:
+      - name: chiffres
+        label: Chiffres clés
+        type: object
+        list: true
+        fields:
+          - { name: valeur, label: "Valeur (ex. : 120 000 t)", type: string }
+          - { name: libelle, label: Libellé, type: string }
+          - { name: libelle_en, label: Libellé (anglais), type: string }
+          - { name: source, label: Source, type: string }
+
+  # ---------------- Médiathèque ----------------
+  - name: mediatheque
+    label: Médiathèque
+    type: file
+    path: content/mediatheque.yml
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: legende, label: Légende, type: string }
+          - { name: legende_en, label: Légende (anglais), type: string }
+
+  # ---------------- Paramètres ----------------
+  - name: site
+    label: Coordonnées et réseaux sociaux
+    type: file
+    path: content/site.yml
+    fields:
+      - { name: nom_complet, label: Nom complet de l’association, type: string }
+      - { name: nom_complet_en, label: Nom complet (anglais), type: string }
+      - { name: devise, label: Devise, type: string }
+      - { name: devise_en, label: Devise (anglais), type: string }
+      - { name: adresse, label: Adresse postale, type: string }
+      - { name: ville, label: Ville et pays, type: string }
+      - { name: ville_en, label: Ville et pays (anglais), type: string }
+      - { name: telephone, label: Téléphone, type: string }
+      - { name: email, label: E-mail de contact, type: string }
+      - { name: banniere, label: Image de fond par défaut des en-têtes, type: image }
+      - name: reseaux
+        label: Réseaux sociaux (laisser vide pour masquer)
+        type: object
+        fields:
+          - { name: facebook, label: Facebook, type: string }
+          - { name: linkedin, label: LinkedIn, type: string }
+          - { name: x, label: X (Twitter), type: string }
+          - { name: youtube, label: YouTube, type: string }
+          - { name: instagram, label: Instagram, type: string }
+          - { name: whatsapp, label: WhatsApp (lien wa.me), type: string }

@@ -1,0 +1,30 @@
+instances:
+  - niveau: haut
+    type: Instance souveraine
+    nom: Assemblée générale
+    description: Réunit l’ensemble des entreprises membres. Elle définit les orientations, adopte le programme d’action et le budget, et élit les responsables de l’association.
+    type_en: Sovereign body
+    nom_en: General Assembly
+    description_en: Brings together all member companies. It sets the strategy, adopts the action plan and budget, and elects the association’s officers.
+  - niveau: milieu
+    type: Organe de direction
+    nom: Bureau exécutif
+    description: Conduit la politique de l’association, la représente auprès des institutions et veille à l’exécution des décisions de l’Assemblée générale.
+    type_en: Governing body
+    nom_en: Executive Board
+    description_en: Leads the association’s policy, represents it before institutions and ensures General Assembly decisions are carried out.
+  - niveau: milieu
+    type: Administration
+    nom: Secrétariat permanent
+    description: Assure la gestion courante, le suivi des dossiers, la communication et l’accueil des demandes des membres et des partenaires.
+    type_en: Administration
+    nom_en: Permanent Secretariat
+    description_en: Handles day-to-day management, case follow-up, communications and requests from members and partners.
+  - niveau: bas
+    type: Travaux thématiques
+    nom: Groupes de travail
+    description: "Mobilisent les experts des entreprises membres sur les sujets prioritaires : approvisionnement, qualité et normes, relations institutionnelles."
+    type_en: Thematic work
+    nom_en: Working groups
+    description_en: "Bring together experts from member companies on priority topics: supply, quality and standards, institutional relations."
+responsables: []

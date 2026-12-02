@@ -1,0 +1,80 @@
+slides:
+  - titre: Ensemble, faisons rayonner la filière oléagineuse.
+    texte: L’ASROC fédère les raffineurs du Cameroun et porte la voix d’un secteur essentiel à la transformation locale.
+    bouton: Découvrir l’ASROC
+    lien: /association.html
+    image: /assets/asroc-about-first-market.jpeg
+    image_alt: Atelier de production et de conditionnement d’huile de coton de SODECOTON
+    carte_titre: Nos missions
+    carte_texte: Représenter et fédérer les raffineurs du Cameroun.
+    carte_lien: Voir nos actions →
+    titre_en: Together, let’s advance Cameroon’s oilseed sector.
+    texte_en: ASROC brings Cameroon’s refiners together and represents a sector that is vital to local processing.
+    bouton_en: Discover ASROC
+    image_alt_en: SODECOTON cottonseed oil production and packaging workshop
+    carte_titre_en: Our mission
+    carte_texte_en: Represent and unite Cameroon’s refiners.
+    carte_lien_en: See our work →
+  - titre: Une filière qui relie producteurs et industrie.
+    texte: De la production des oléagineux à leur transformation et leur mise en marché, chaque acteur contribue à la valeur locale.
+    bouton: Explorer la filière
+    lien: /filiere.html
+    image: /assets/asroc-about-first-production.jpeg
+    image_alt: Palmeraie villageoise à Ndanga
+    carte_titre: La filière
+    carte_texte: Relier les acteurs, de la production aux marchés.
+    carte_lien: Explorer la filière →
+    titre_en: A sector that connects growers and industry.
+    texte_en: From growing oilseeds to processing and marketing them, every stakeholder adds local value.
+    bouton_en: Explore the sector
+    image_alt_en: Village oil palm plantation in Ndanga
+    carte_titre_en: The sector
+    carte_texte_en: Connect stakeholders from production to markets.
+    carte_lien_en: Explore the sector →
+  - titre: Un secteur fort se construit ensemble.
+    texte: "Raffineurs, partenaires et institutions : rejoignez le dialogue porté par l’ASROC pour faire progresser la filière."
+    bouton: Contacter l’ASROC
+    lien: /contact.html
+    image: /assets/asroc-nous-rejoindre.png
+    image_alt: Des acteurs de la filière oléagineuse réunis devant une unité de transformation
+    carte_titre: Nous rejoindre
+    carte_texte: Échanger et contribuer à une voix commune.
+    carte_lien: Contacter l’ASROC →
+    titre_en: A strong sector is built together.
+    texte_en: "Refiners, partners and institutions: join the dialogue led by ASROC to move the sector forward."
+    bouton_en: Contact ASROC
+    image_alt_en: Actors from the oilseed value chain gathered at a processing plant
+    carte_titre_en: Join us
+    carte_texte_en: Engage and contribute to a common voice.
+    carte_lien_en: Contact ASROC →
+apropos:
+  surtitre: À propos de l’ASROC
+  titre: Une voix commune pour les raffineurs.
+  paragraphe_1: Dans un secteur qui relie producteurs, huileries, raffineries, industries clientes et marchés, l’ASROC crée un espace de représentation et de concertation pour les entreprises de raffinage des oléagineux.
+  paragraphe_2: L’association œuvre à la promotion des industries de raffinage, à la défense des intérêts communs de ses membres et à la valorisation du savoir-faire local.
+  citation: « Rassembler les forces du secteur pour faire progresser toute la filière. »
+  surtitre_en: About ASROC
+  titre_en: A united voice for refiners.
+  paragraphe_1_en: In a sector connecting producers, oil mills, refineries, industrial customers and markets, ASROC provides a platform for representation and consultation among oilseed refiners.
+  paragraphe_2_en: The association promotes the refining industry, defends the shared interests of its members and supports local expertise.
+  citation_en: “Bringing the sector together to move the entire value chain forward.”
+apropos_images:
+  - image: /assets/asroc-about-first-production.jpeg
+    alt: Producteur tenant des fruits de palme fraichement recoltes
+    alt_en: Farmer holding freshly harvested palm fruit
+  - image: /assets/asroc-about-first-transformation.jpeg
+    alt: Regimes de palme achemines vers une unite industrielle de transformation
+    alt_en: Palm bunches delivered to an industrial processing unit
+  - image: /assets/asroc-about-first-market.jpeg
+    alt: Ligne industrielle de conditionnement des bouteilles
+    alt_en: Industrial bottling line
+engager:
+  surtitre: S’impliquer
+  titre: Une filière forte se construit ensemble.
+  texte: "Raffineurs, producteurs, transformateurs, partenaires techniques et pouvoirs publics : chaque maillon compte. L’ASROC encourage les échanges qui rapprochent les acteurs et font émerger des solutions communes."
+  image: /assets/asroc-about-first-transformation.jpeg
+  image_alt: Équipement de première transformation de l’huile de palme au Cameroun
+  surtitre_en: Get involved
+  titre_en: A strong sector is built together.
+  texte_en: "Refiners, producers, processors, technical partners and public authorities: every link matters. ASROC encourages dialogue that brings stakeholders together and helps develop shared solutions."
+  image_alt_en: Primary palm oil processing equipment in Cameroon

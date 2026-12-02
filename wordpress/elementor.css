@@ -1,0 +1,12 @@
+/* Sections ASROC dans Elementor : le conteneur et les widgets n’ajoutent ni marge ni espacement. */
+.e-con.asroc-stack{--padding-top:0px;--padding-right:0px;--padding-bottom:0px;--padding-left:0px;--gap:0px;--row-gap:0px;--column-gap:0px;--content-width:100%;--width:100%;padding:0!important;gap:0!important;max-width:none!important;display:block!important}
+.e-con.asroc-stack>.e-con-inner{max-width:none!important;padding:0!important;gap:0!important;display:block!important}
+.elementor-widget[class*="elementor-widget-asroc-"]{margin:0!important;width:100%!important;max-width:none!important}
+.elementor-widget[class*="elementor-widget-asroc-"]>.elementor-widget-container{margin:0!important;padding:0!important}
+/* Sous-menus collants : c’est le bloc du widget qui reste visible au défilement. */
+.elementor-widget:has(.subnav),.elementor-widget:has(.quicknav){position:sticky!important;top:82px;z-index:40}
+.elementor-widget:has(.subnav) .subnav,.elementor-widget:has(.quicknav) .quicknav{position:static!important}
+@media(max-width:720px){.elementor-widget:has(.subnav),.elementor-widget:has(.quicknav){top:64px}}
+/* Elementor applique ses propres réglages aux figures et aux éléments décoratifs : on rétablit ceux du site dans les sections ASROC. */
+.elementor .elementor-widget.elementor-widget[class*="elementor-widget-asroc-"] figure.identity-photo{margin:1em 40px}
+.elementor .elementor-widget[class*="elementor-widget-asroc-"] *::before,.elementor .elementor-widget[class*="elementor-widget-asroc-"] *::after{box-sizing:content-box}

@@ -1,0 +1,10 @@
+images:
+  - image: /assets/asroc-about-first-production.jpeg
+    legende: Producteur tenant des fruits de palme fraîchement récoltés
+    legende_en: Farmer holding freshly harvested palm fruit
+  - image: /assets/asroc-about-first-transformation.jpeg
+    legende: Régimes de palme acheminés vers une unité industrielle de transformation
+    legende_en: Palm bunches delivered to an industrial processing unit
+  - image: /assets/asroc-about-first-market.jpeg
+    legende: Ligne industrielle de conditionnement des bouteilles
+    legende_en: Industrial bottling line

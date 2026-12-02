@@ -1,0 +1,14 @@
+node_modules/
+_site/
+# Thème WordPress : fichiers générés par wordpress/tools/build-theme.sh (l’archive wordpress/dist/asroc.zip est versionnée)
+wordpress/asroc/assets/
+wordpress/asroc/css/
+wordpress/asroc/templates/
+wordpress/asroc/front-page.php
+wordpress/asroc/js/navigation.js
+wordpress/asroc/js/i18n.js
+wordpress/asroc/inc/seed.json
+wordpress/asroc/inc/elementor/sections/
+wordpress/asroc/inc/elementor/sections.json
+wordpress/asroc/inc/elementor/widgets.php
+__pycache__/
