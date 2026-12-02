@@ -1,5 +1,78 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "_site",
-  "framework": null
+  "framework": null,
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/a-propos",
+      "destination": "/association",
+      "permanent": true
+    },
+    {
+      "source": "/a-propos/",
+      "destination": "/association",
+      "permanent": true
+    },
+    {
+      "source": "/membres/",
+      "destination": "/membres",
+      "permanent": true
+    },
+    {
+      "source": "/filiere/",
+      "destination": "/filiere",
+      "permanent": true
+    },
+    {
+      "source": "/actions-et-plaidoyer",
+      "destination": "/actions",
+      "permanent": true
+    },
+    {
+      "source": "/actions-et-plaidoyer/",
+      "destination": "/actions",
+      "permanent": true
+    },
+    {
+      "source": "/actualites",
+      "destination": "/communication",
+      "permanent": true
+    },
+    {
+      "source": "/actualites/",
+      "destination": "/communication",
+      "permanent": true
+    },
+    {
+      "source": "/publications/",
+      "destination": "/publications",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/adhesion",
+      "destination": "/adherer",
+      "permanent": true
+    },
+    {
+      "source": "/adhesion/",
+      "destination": "/adherer",
+      "permanent": true
+    },
+    {
+      "source": "/actualite/:slug",
+      "destination": "/communication",
+      "permanent": false
+    },
+    {
+      "source": "/actualite/:slug/",
+      "destination": "/communication",
+      "permanent": false
+    }
+  ]
 }
