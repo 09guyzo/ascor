@@ -7,7 +7,7 @@ const matter = require("gray-matter");
 const ROOT = path.join(__dirname, "..", "..");
 const C = path.join(ROOT, "content");
 const y = (f) => yaml.load(fs.readFileSync(path.join(C, f), "utf8")) || {};
-const coll = (d) => fs.readdirSync(path.join(C, d)).filter((f) => f.endsWith(".md")).map((f) => {
+const coll = (d) => !fs.existsSync(path.join(C, d)) ? [] : fs.readdirSync(path.join(C, d)).filter((f) => f.endsWith(".md")).map((f) => {
   const { data, content } = matter(fs.readFileSync(path.join(C, d, f), "utf8"));
   for (const k of Object.keys(data)) if (data[k] instanceof Date) data[k] = data[k].toISOString().slice(0, 10);
   return { slug: f.replace(/\.md$/, ""), ...data, corps: content.trim() };
