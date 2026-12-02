@@ -107,13 +107,47 @@ Les sections correspondantes dans Elementor l’indiquent par un message. Elles 
 - Les sections ASROC sont conçues pour leur page d’origine. Placée sur une autre page, une section peut perdre une partie de sa mise en forme.
 - Les blocs Elementor ajoutés par l’équipe (titre, texte…) n’ont qu’une seule langue. Pour un contenu bilingue, utiliser de préférence les sections ASROC.
 
-## 6. Formulaires
+## 6. Veille presse automatique
+
+Le thème recherche automatiquement les articles qui parlent de l’ASROC publiés ailleurs : Google Actualités, Bing Actualités et flux RSS de médias camerounais. Il les ajoute à **Actualités et communiqués**, **en attente de validation**.
+
+### Fonctionnement
+
+- **Fréquence** : la recherche tourne deux fois par jour par défaut, réglable dans **Actualités et communiqués → Veille presse**.
+- **Sélection** : un article est retenu si son titre ou son résumé contient un mot-clé (par défaut « ASROC », « Association des raffineurs des oléagineux du Cameroun », « raffineurs des oléagineux ») et aucune exclusion.
+- **Ce qui est importé** : le titre, la source, la date de parution, un court résumé et le lien vers l’article d’origine. Le texte intégral n’est jamais copié, pour respecter le droit d’auteur des médias.
+- **Rubrique** : « L’ASROC dans la presse », ou « Institutions » pour les sites officiels (`.gov.cm`, ministères).
+- **Doublons** : un article déjà présent sur le site, ou trouvé par deux sources, n’est ajouté qu’une fois.
+- **Alerte** : un e-mail prévient la personne choisie quand de nouveaux articles attendent une validation. Un compteur apparaît aussi à côté du menu.
+
+### Valider les articles
+
+1. Ouvrir **Actualités et communiqués**, filtre **En attente**. Les articles de la veille portent la mention « Veille presse ».
+2. Ouvrir un article, vérifier le titre, la catégorie et le résumé, et ajouter si besoin la traduction anglaise.
+3. Cliquer sur **Publier** : l’article apparaît sur le site à sa date de parution.
+4. Un article hors sujet se met à la **corbeille**. Il ne sera jamais réimporté, même après suppression définitive.
+
+### Réglages (Actualités et communiqués → Veille presse)
+
+- **Mots-clés et exclusions** : un par ligne. Ajouter une exclusion si un autre organisme porte le sigle ASROC (club sportif…).
+- **Sources** : adresses de flux RSS, une par ligne. La plupart des sites d’information sous WordPress ont un flux à l’adresse `https://site/feed/`.
+- **E-mail d’alerte** : adresse qui reçoit les alertes.
+- **Lancer la veille maintenant** : déclenche une recherche immédiate. Le compte rendu par source s’affiche en bas de la page.
+
+### À savoir
+
+- **Planification** : WordPress lance ses tâches planifiées lors des visites du site. Sur un site peu visité, demander à l’hébergeur une tâche cron qui appelle `https://asroc-cm.org/wp-cron.php` toutes les heures.
+- **Liens Google Actualités** : ils passent par une redirection de Google, qui mène bien à l’article. Les liens Bing et ceux des flux de médias pointent directement vers l’article.
+- **E-mails d’alerte** : leur envoi dépend de l’hébergeur. S’ils n’arrivent pas, installer une extension d’envoi d’e-mails (par exemple WP Mail SMTP).
+- **Premier lancement** : vérifier le compte rendu de la première recherche. Une source en « Erreur » peut être retirée ou corrigée.
+
+## 7. Formulaires
 
 Les formulaires de contact et d’adhésion envoient les messages à `support@asroc-cm.org` via le service FormSubmit, comme sur le site actuel.
 
 À la première utilisation depuis le nouveau domaine, FormSubmit envoie un e-mail de confirmation à cette adresse : il faut cliquer sur le lien d’activation.
 
-## 7. Sécurité et sauvegardes (recommandé)
+## 8. Sécurité et sauvegardes (recommandé)
 
 À installer dans **Extensions → Ajouter** :
 
@@ -127,7 +161,7 @@ Pensez aussi à :
 
 Ces mesures répondent aux exigences du cahier des charges sur la sécurité, les sauvegardes et la restauration.
 
-## 8. Statistiques de fréquentation
+## 9. Statistiques de fréquentation
 
 Pour respecter les règles sans bandeau de cookies, utiliser une extension sans cookie, par exemple **Independent Analytics** ou **Koko Analytics**.
 

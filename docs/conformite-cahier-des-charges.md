@@ -58,3 +58,7 @@ Limite de la version Vercel : Pages CMS ne propose pas de rôles différenciés 
 - La confirmation du nom exact d’un membre : « SRM **Maya** & Cie » sur l’accueil, mais « SRM **Naya** & Cie » sur la page Membres.
 
 Les actualités et documents déjà présents proviennent uniquement de sources publiques citées : Ecofinances, Actu Cameroun, Cameroon Tribune, le plan MINEPAT 2024 et la plaquette ASROC.
+
+## Ajout : veille presse automatique (version WordPress)
+
+Le thème recherche automatiquement les articles parlant de l’ASROC publiés ailleurs. Il les ajoute à la rubrique « Actualités et communiqués » en attente de validation par un responsable, conformément à l’exigence de validation des contenus. Voir `docs/wordpress.md`, section « Veille presse automatique ».
